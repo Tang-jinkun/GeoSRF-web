@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* App-shell layout: html and body fill exactly the viewport.
+   Individual scrollable regions (overflow-y-auto) handle their own scroll.
+   This is NOT an overflow:hidden hack — the content div remains fully
+   scrollable; we're just anchoring the root to 100% viewport height. */
+html,
+body {
+  height: 100%;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  /* Allow text selection in interactive text areas so users can still
+     copy log output, file paths, input values, etc. */
+  input, textarea, [contenteditable], pre, code {
+    user-select: text;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 215 25% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 12%;
+    --primary: 199 89% 40%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 16% 93%;
+    --secondary-foreground: 215 25% 12%;
+    --muted: 210 14% 95%;
+    --muted-foreground: 215 12% 47%;
+    --accent: 172 66% 40%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 214 18% 89%;
+    --input: 214 18% 89%;
+    --ring: 199 89% 40%;
+    --chart-1: 199 89% 40%;
+    --chart-2: 172 66% 40%;
+    --chart-3: 215 25% 27%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+    --sidebar-background: 215 25% 15%;
+    --sidebar-foreground: 210 16% 82%;
+    --sidebar-primary: 199 89% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 22% 22%;
+    --sidebar-accent-foreground: 210 16% 93%;
+    --sidebar-border: 215 20% 22%;
+    --sidebar-ring: 199 89% 48%;
+  }
+  .dark {
+    --background: 215 25% 8%;
+    --foreground: 210 16% 93%;
+    --card: 215 25% 11%;
+    --card-foreground: 210 16% 93%;
+    --popover: 215 25% 11%;
+    --popover-foreground: 210 16% 93%;
+    --primary: 199 89% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 22% 18%;
+    --secondary-foreground: 210 16% 93%;
+    --muted: 215 20% 16%;
+    --muted-foreground: 215 12% 55%;
+    --accent: 172 66% 40%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 215 20% 18%;
+    --input: 215 20% 18%;
+    --ring: 199 89% 48%;
+    --chart-1: 199 89% 48%;
+    --chart-2: 172 66% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 215 25% 8%;
+    --sidebar-foreground: 210 16% 82%;
+    --sidebar-primary: 199 89% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 22% 15%;
+    --sidebar-accent-foreground: 210 16% 93%;
+    --sidebar-border: 215 20% 15%;
+    --sidebar-ring: 199 89% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
